@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="SHAMORA — My Life, My Memories">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>SHAMORA</title>
+</head>
+<body>
+<header class="top">
+  <div class="brand">S H A M O R A</div>
+  <div class="tag">MY LIFE · MY MEMORIES</div>
+  <div class="date" id="today"></div>
+</header>
+<main>
+  <section class="welcome"><h1>Your life. Your story.</h1><p>Keep today's moments close.</p></section>
+  <nav class="tabs">
+    <button class="tab active" data-tab="diary">Diary</button>
+    <button class="tab" data-tab="expenses">Expenses</button>
+    <button class="tab" data-tab="memories">Memories</button>
+  </nav>
+  <section id="diary" class="panel">
+    <h2>My Diary</h2>
+    <input id="diaryTitle" placeholder="Today's title">
+    <textarea id="diaryText" rows="5" placeholder="Write what happened today..."></textarea>
+    <button id="saveDiary" class="primary">Save diary entry</button>
+    <div id="diaryList" class="entries"></div>
+  </section>
+  <section id="expenses" class="panel hidden">
+    <h2>Expenses</h2>
+    <div class="split"><input id="expenseName" placeholder="What did you spend on?"><input id="expenseAmount" type="number" min="0" step="0.01" placeholder="Amount"></div>
+    <select id="currency"><option>AED</option><option>INR</option></select>
+    <button id="saveExpense" class="primary">Add expense</button>
+    <p class="total" id="expenseTotal">Total: AED 0.00</p>
+    <div id="expenseList" class="entries"></div>
+  </section>
+  <section id="memories" class="panel hidden">
+    <h2>Memories</h2>
+    <p class="hint">Add a short note about a moment you want to remember.</p>
+    <textarea id="memoryText" rows="3" placeholder="A moment to remember..."></textarea>
+    <button id="saveMemory" class="primary">Save memory</button>
+    <div id="memoryList" class="entries"></div>
+  </section>
+  <section class="backup">
+    <h3>Backup</h3><p>Export your entries to a JSON file and keep it somewhere safe.</p>
+    <button id="exportData">Export backup</button>
+    <label class="restore">Restore backup <input id="importData" type="file" accept="application/json"></label>
+  </section>
+  <footer>SHAMORA · Your Life, Your Story</footer>
+</main>
+<script src="app.js"></script>
+</body></html>
